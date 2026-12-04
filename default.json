@@ -61,6 +61,17 @@
       "separateMinorPatch": false
     },
     {
+      "description": "Bump the hadolint hook rev and its entry image in one PR. The entry image gets the pre-commit schedule here, because the rule above matches the pre-commit manager only. Keep the two schedules in sync.",
+      "matchFileNames": [".pre-commit-config.yaml"],
+      "matchManagers": ["pre-commit", "custom.regex"],
+      "matchPackageNames": ["hadolint/hadolint", "ghcr.io/hadolint/hadolint"],
+      "groupName": "hadolint pre-commit hook",
+      "prPriority": -1,
+      "schedule": ["* 0-3 * * 0"],
+      "updateNotScheduled": false,
+      "separateMinorPatch": false
+    },
+    {
       "description": "Docker Hub gives a digest the tag_last_pushed time of its tag. A floating tag that is pushed more often than minimumReleaseAge would never get its digest update.",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["digest", "pinDigest"],
