@@ -76,7 +76,7 @@ jobs:
       # https://github.com/product-os/decode-private-key
       - name: Decode private key
         id: decode
-        uses: product-os/decode-private-key@f257e404ce6b385b179b6132c1db691f2142c015 # v0.0.5
+        uses: product-os/decode-private-key@0aa4375eb7a6af13ee5a446c3ca9a29d0ae23a3a # v0.0.6
         with:
           secret: ${{ secrets.RENOVATE_APP_PRIVATE_KEY || secrets.PRIVATE_KEY }}
 
